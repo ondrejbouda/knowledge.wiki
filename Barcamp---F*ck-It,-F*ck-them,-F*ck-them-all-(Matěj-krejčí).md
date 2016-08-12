@@ -1,3 +1,5 @@
+https://www.superlectures.com/barcampbrno2016/f-ck-it-f-ck-them-f-ck-them-all
+
 **Ikigai**
 * I am good at it
 * I love doing it
