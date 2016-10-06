@@ -17,7 +17,7 @@ http://williamdurand.fr/2013/06/03/object-calisthenics/
   - set of elements should be wrapped in its own class
   - related behaviors then have a home
 
-5. **One dot per line**
+5. **One dot per line** (`->` in PHP)
   - no method chaining
   - Law of Demeter: **only talk to your immediate friends**
 
