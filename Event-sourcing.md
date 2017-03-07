@@ -1,4 +1,4 @@
-## sources
+# sources
 - https://martinfowler.com/eaaDev/EventSourcing.html (main)
 - https://medium.com/@assertchris/event-sourcing-153cb9c354c3#.9ezm3h4v7
 - https://www.reddit.com/r/PHP/comments/2av14q/a_summary_of_event_sourcing_in_php/
@@ -13,13 +13,13 @@
 
 > The key to Event Sourcing is that we guarantee that all changes to the domain objects are initiated by the event objects.
 
-## Needed for
+# Needed for
 
 - complete rebuild - rerun events on empty application
 - temporal query - rerun events up to particular time
 - event replay - reverse, fix past event, replay
 
-## Storage
+# Storage
 
 - cache state
 - state is derivable from log, can be replayed
@@ -34,7 +34,7 @@
 - if we don't want reversable events, domain model can be ignorant of the event log
 - otherwise domain model needs to store and retireve state, ne aware of the log
 
-## Reversing
+# Reversing
 
 - straightforward - difference (add $10, not set balance to $XX)
 - store everything needed in event
