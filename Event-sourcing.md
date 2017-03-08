@@ -32,7 +32,7 @@
 > All things being equal you want the processing selection logic in the event itself, since that's the thing that varies with the type of event.
 
 - if we don't want reversable events, domain model can be ignorant of the event log
-- otherwise domain model needs to store and retireve state, ne aware of the log
+- otherwise domain model needs to store and retireve state, be aware of the log
 
 ## Reversing
 
