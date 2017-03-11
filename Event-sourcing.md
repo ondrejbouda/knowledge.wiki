@@ -1,7 +1,5 @@
-## sources
+## source
 - https://martinfowler.com/eaaDev/EventSourcing.html (main)
-- https://medium.com/@assertchris/event-sourcing-153cb9c354c3#.9ezm3h4v7
-- https://www.reddit.com/r/PHP/comments/2av14q/a_summary_of_event_sourcing_in_php/
 
 ---
 
@@ -51,3 +49,11 @@
 - debugging
 - parallel models, retroactive events (?)
 - more loosely coupled, event-driven systems (scalability)
+
+---
+## other sources
+- https://medium.com/@assertchris/event-sourcing-153cb9c354c3#.9ezm3h4v7
+- https://www.reddit.com/r/PHP/comments/2av14q/a_summary_of_event_sourcing_in_php/
+- https://www.phproundtable.com/episode/event-sourcing-in-php
+- https://nicolaswidart.com/blog/get-up-and-running-with-event-sourcing
+- https://github.com/broadway/broadway/
