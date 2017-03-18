@@ -10,7 +10,7 @@ https://www.superlectures.com/barcampbrno2016/f-ck-it-f-ck-them-f-ck-them-all
 - it makes sense for me - good
 - I get positive feedback (ego) - bad
 
-**Thougts**
+**Thoughts**
 - there is no time to waste time, today is the day
 - we take things too seriously
 - do today what you are scared of the most
