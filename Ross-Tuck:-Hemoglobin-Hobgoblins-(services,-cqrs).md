@@ -78,9 +78,9 @@
 - event sourcing
 
 ## Sources
-- beberlei/litecqrs-php
-- broadway
-- gregoryyoung/m-r
+- https://github.com/beberlei/litecqrs-php
+- https://github.com/broadway/broadway
+- https://github.com/gregoryyoung/m-r
 
 ## Event sourcing
 - store domain events, not state itself
