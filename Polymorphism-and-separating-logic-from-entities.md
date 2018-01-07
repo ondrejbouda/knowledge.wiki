@@ -146,7 +146,7 @@ Cons:
 * it is difficult to declare throwing an exception
 
 Pros:
-* adheres to all principles (partially, some/all visitors need to change when new entity type is added and cannot use existing methods)
+* adheres to all principles (partially, some/all visitors need to change when new entity type is added and cannot use existing methods; however - the entity is responsible for choosing the correct method, so it cannot be ommited when implementing new entity type)
 * type safe - entity must choose existing method
 * cannot add new type without choosing existing functionality or implementing a new one
 * visitor is an interface, more implementations can exist and only one place (entity method) chooses behaviour
