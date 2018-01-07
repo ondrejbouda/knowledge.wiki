@@ -79,7 +79,7 @@ class ResolvingValidator {
 ```
 
 Pros:
-* does not violate any principles
+* does not violate any aforementioned principles
 
 Cons:
 * there's no guarantee that every type has a handler
@@ -101,7 +101,7 @@ class MaxUsagesByUserPerMonth implements Condition {
 ```
 Pros:
 * entity is responsible for choosing behaviour
-* do not violate any principles
+* does not violate any principles
 
 Cons:
 * subjectively a little "dirty" - circumvents the "no dependencies" rule
