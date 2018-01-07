@@ -1,3 +1,9 @@
+## Disclaimer
+
+This started as a set of notes for myself, so the examples are not refined. But I think the sketches of solutions should be enough for people that encountered similar problems.
+
+There are no "great ideas", and even if, they are not mine. It is just a list of solutions that I know about and use in our codebase. There are many similar issues that I ran into during the past year during my work and many different solutions, that lead me to writing this.
+
 ## Context, preconditions
 * an architecture, which places complex logic into services, not into entities (need not be strictly anemic model, just "reasonable")
 * entities cannot or should not have dependecies and therefore cannot use services (typically Doctrine entities)
@@ -5,10 +11,11 @@
 ## Problem
 * I have a polymorphic set of entity types, e.g.:
 ```php
-class Cat implements Animal;
-class Dog implements Animal;
+class MaxUsagesByUserPerMonth implements Condition;
+class UserHasARole implements Condition;
 ```
 * I need to run different complex operations for different types of entities
+* Usually I need to process a batch, a collection of such entities
 
 ### Goal: how to separate the logic from entity and
 * not violate open/closed principle
@@ -20,10 +27,10 @@ class Dog implements Animal;
 
 ### 1. Explicitly resolving specialized service depending on type
 ```php
-if ($animal instanceof Cat) {
-    $catHandler->handle($entity );
-} elseif ($animal instanceof Dog) {
-    $dogHandler->handle($entity );
+if ($condition instanceof MaxUsagesByUserPerMonth) {
+    $usagesPerMonthValidator->validate($condition);
+} elseif ($condition instanceof UserHasARole) {
+    $userRoleValidator->validate($condition);
 }
 ```
 Pros:
@@ -44,29 +51,29 @@ It is best to keep logic choosing which service to use at highest level possible
 * resolver that chooses correct specialized service
 * when new type is added, new service is added and registered in resolver - can be done in container configuration
 ```php
-interface AnimalHandler {
-    function supportsTypes();
-    function handle(Animal $animal);
+interface Validator {
+    function supportsTypes() : array;
+    function validate(Condition $condition);
 }
 
-class CatHandler implements AnimalHandler {
-    function supportsTypes() {
-        return [Cat::class];
+class UsagesPerMonthValidator implements Validator {
+    function supportsTypes() : array {
+        return [MaxUsagesByUserPerMonth::class];
     }
-    function handle(Animal $animal) {
-        $if (!($animal instanceof Cat)) {
-            throw new \LogicException('Cannot handle cats...:(');
+    function validate(Condition $condition) {
+        $if (!($condition instanceof MaxUsagesByUserPerMonth)) {
+            throw new \LogicException('Cannot validate this condition...');
         } 
         // some logic
     }
 }
 
-class ResolvingHandler {
-    /** @var AnimalHandler[] **/
-    $handlersByType;
-    function handle(Animal $animal) {
-        $type = get_class($animal);
-        $this->handlersByType[$type]->handle();
+class ResolvingValidator {
+    /** @var Validator[] **/
+    $validatorsByType;
+    function validate(Condition $condition) {
+        $type = get_class($condition);
+        $this->validatorsByType[$type]->validate($condition);
     }
 }
 ```
@@ -82,13 +89,13 @@ It is best to keep resolving handler at highest level possible. It is even possi
 
 ### 3. Inject dependency into entity via method
 ```php
-interface Animal {
-    function makeNoiseWith(NoiseMaker $noisemaker);
+interface Condition {
+    function validateWith(SomeService $service);
 }
 
-class Cat implements Animal {
-    function makeNoiseWith(NoiseMaker $noiseMaker) {
-        $noiseMaker->makeCatNoise();
+class MaxUsagesByUserPerMonth implements Condition {
+    function validateWith(SomeService $service) {
+        $service->doWhatINeedYoutoDo();
     }
 }
 ```
@@ -109,22 +116,27 @@ This is good for choosing a strategy. E.g. `User` entity gets a `PasswordEncrypt
 * visitor doesn't know about different entity types
 * there can be more Visitors doing different things
 ```php
-interface AnimalVisitor {
-    function handleCat();
-    function handleDog();
+interface ConditionVisitor {
+    function visitMaxUsagesByUserPerMonthCondition(MaxUsagesByUserPerMonthCondition $condition);
+    function visitUserHasARoleCondition(UserHasARoleCondition $condition);
 }
 
-class NoiseMakingVisitor implements AnimalVisitor {
-    // implement methods
+class PrintingConditionVisitor implements ConditionVisitor {
+    function visitMaxUsagesByUserPerMonthCondition(MaxUsagesByUserPerMonthCondition $condition) {
+        // echo some custom condition attributes
+    }
+    function visitUserHasARoleCondition(UserHasARoleCondition $condition) {
+        // echo some custom condition attributes
+    }
 }
 
-interface Animal {
-    function accept(AnimalVisitor $visitor);
+interface Condition {
+    function accept(ConditionVisitor $visitor);
 }
 
-Dog implements Animal {
-    function accept(Visitor $visitor) {
-        $visitor->handleDog($this);
+class MaxUsagesByUserPerMonthCondition implements Condition {
+    function accept(ConditionVisitor $visitor) {
+        $visitor->visitMaxUsagesByUserPerMonthCondition($this);
     }
 }
 ```
