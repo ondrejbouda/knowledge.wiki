@@ -148,7 +148,7 @@ All solutions except 1 and 3 introduce significant cognitive load on reader of c
 
 
 ## Sources
-* all solutions presented are used in [Dáme jídlo](damejidlo.cz) codebase
+* all solutions presented are used in [Dáme jídlo](https://damejidlo.cz) codebase
 * https://stackoverflow.com/questions/7527481/how-to-deal-with-java-polymorphism-in-service-oriented-architecture
 * Clean Code, Robert Martin (page 37 - Switch statements, 299 - rule G23: Prefer polymorphism to if/else or switch/case)
 * Visitor pattern: https://en.wikipedia.org/wiki/Visitor_pattern
