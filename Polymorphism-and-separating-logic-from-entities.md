@@ -88,6 +88,7 @@ Cons:
 It is best to keep resolving handler at highest level possible. It is even possible to wire whole service trees separately for different types, thus needing only one resolver. Navigation through codebase is seriously impaired then, though.
 
 ### 3. Inject dependency into entity via method
+*This is really a solution that solves a broader problem (entity using a service). It is usually not good with polymorphism, because you typically need different services for different subtypes.*
 ```php
 interface Condition {
     function validateWith(SomeService $service);
@@ -104,7 +105,7 @@ Pros:
 * does not violate any principles
 
 Cons:
-* subjectively a little "dirty" - circumvents the "no dependencies" rule
+* subjectively a little "dirty" - circumvents the "no dependencies in entity" rule
 * some types may not need the injected service, but must adhere to interface, thus having a misleading method signature
 
 This is good for choosing a strategy. E.g. `User` entity gets a `PasswordEncryptionStrategy` as a method argument when asked to verify a password.
