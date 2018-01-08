@@ -161,6 +161,8 @@ Every solution has its pros and cons. The first one usually gets used initially,
 
 The more robust solutions (2 and 4) introduce significant cognitive load on reader of code, because it is not straightforward which class/method gets used in the end. It is hidden behind interface and may be configured in container. On the other hand, ideally the implementation details of different services should not be relevant.
 
+## Related concepts
+https://en.wikipedia.org/wiki/Double_dispatch
 
 ## Sources
 * all solutions presented are used in [Dáme jídlo](https://damejidlo.cz) codebase
