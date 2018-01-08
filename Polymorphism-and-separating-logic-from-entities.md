@@ -96,7 +96,7 @@ interface Condition {
 
 class MaxUsagesByUserPerMonth implements Condition {
     function validateWith(SomeService $service) {
-        $service->doWhatINeedYoutoDo();
+        $service->doWhatINeedYouToDo();
     }
 }
 ```
